@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speech-mlx"
+version = "0.1.0"
+description = "MLX ports of IndexTTS 2.5/2.0, dots.tts.edit, FunASR (Paraformer-zh, CT-Punc, CAM++, emotion2vec+), BS-RoFormer and UTMOS22, checked against PyTorch"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "speech_mlx/indextts/LICENSE_INDEXTTS"]
+classifiers = ["Operating System :: MacOS", "Programming Language :: Python :: 3", "Topic :: Multimedia :: Sound/Audio :: Speech"]
+dependencies = ["mlx>=0.32", "numpy", "soundfile", "soxr", "huggingface_hub"]
+
+[project.optional-dependencies]
+indextts = ["tiktoken", "wetext", "sentencepiece", "pyyaml"]
+dots = ["dots-tts-mlx @ git+https://github.com/sb1992/dots-tts-mlx@f64479f"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["speech_mlx*"]
+
+[tool.setuptools.package-data]
+"speech_mlx.indextts" = ["LICENSE_INDEXTTS"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py310"
+extend-exclude = ["speech_mlx/indextts/front.py", "speech_mlx/dots_edit/edit_instruction.py", "speech_mlx/funasr/text_utils.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731", "E741", "B007", "B008", "B023", "B905", "UP007", "UP045"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["speech_mlx"]

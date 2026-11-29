@@ -1,0 +1,21 @@
+speech-mlx: MIT License (LICENSE), except for the parts below, which keep their own licences.
+
+speech_mlx/indextts/  (the IndexTTS port, including front.py and _front_helpers.py copied from index-tts d9e41aa)
+  A Derivative Work of IndexTTS (bilibili) under the bilibili Model Use License Agreement: LICENSE_INDEXTTS in that
+  folder. Any modifications made to the original model in this Derivative Work are not endorsed, warranted, or
+  guaranteed by the original right-holder of the original model, and the original right-holder disclaims all
+  liability related to this Derivative Work. Users must comply with that agreement (including its use restrictions
+  and the separate-licence requirement for very large services).
+
+speech_mlx/dots_edit/edit_instruction.py
+  Copied unchanged from studio-dots-ai/dots.tts (commit 4cf7d6b), Apache License 2.0.
+  speech_mlx.dots_edit also depends on sb1992/dots-tts-mlx (Apache License 2.0), installed separately.
+
+speech_mlx/funasr/text_utils.py
+  Copied unchanged from FunASR 1.4.24 (Alibaba DAMO Academy), MIT License.
+
+Model weights are not in this repository. The converted weights on Hugging Face carry the licence of the model they
+were converted from (see each model card): IndexTTS 2.5 / 2.0 bilibili Model Use License; dots.tts.edit Apache-2.0;
+Paraformer-zh, CT-Punc, CAM++ Apache-2.0; emotion2vec+ large the FunASR model licence; w2v-BERT 2.0 (inside IndexTTS)
+MIT; BigVGAN v2 (inside IndexTTS) MIT; UTMOS22 / SpeechMOS MIT; BS-RoFormer ep317 (viperx) no licence stated by its
+author.
