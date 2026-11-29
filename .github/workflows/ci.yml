@@ -2,7 +2,7 @@ name: ci
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: macos-14  # Apple silicon: MLX needs Metal
+    runs-on: macos-latest  # Apple silicon: MLX needs Metal
     strategy:
       matrix:
         python: ["3.10", "3.12"]

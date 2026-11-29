@@ -33,5 +33,9 @@ extend-exclude = ["speech_mlx/indextts/front.py", "speech_mlx/dots_edit/edit_ins
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["E731", "E741", "B007", "B008", "B023", "B905", "UP007", "UP045"]
 
+[tool.ruff.lint.per-file-ignores]
+# model-card prose is kept one paragraph per string
+"scripts/publish_hf.py" = ["E501"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["speech_mlx"]
