@@ -5,6 +5,7 @@
   speech_mlx.funasr        Paraformer-zh ASR, CT-Punc, CAM++, emotion2vec+  Paraformer / CTPunc / CAMPPlus / Emotion2vec
   speech_mlx.bs_roformer   BS-RoFormer vocal separation                    BSRoformer.from_pretrained(...).separate(...)
   speech_mlx.utmos         UTMOS22 strong MOS prediction                   UTMOS.from_pretrained(...).score(...)
+  speech_mlx.port          porting toolkit: auto-convert, weights by name, layer-by-layer parity (docs/PORTING.md)
 
 Weights: the Hugging Face repos named in README.md (converted with each package's convert module).
 """

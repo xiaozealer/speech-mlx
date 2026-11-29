@@ -3,17 +3,17 @@
 MLX ports of speech models for Apple silicon, each checked against its PyTorch original ([docs/PARITY.md](docs/PARITY.md)).
 No PyTorch at run time: the networks run in MLX, the audio and text front ends in numpy.
 
-| Model | What it does | Package | Weights (Hugging Face) |
-|---|---|---|---|
-| IndexTTS 2.5 | zero-shot TTS (Chinese, English), delivery from a clip or by named emotion | `speech_mlx.indextts` | `zealerx/IndexTTS-2.5-mlx` |
-| IndexTTS 2.0 | zero-shot TTS | `speech_mlx.indextts` | `zealerx/IndexTTS-2-mlx` |
-| dots.tts.edit | speech editing (substitute, insert, delete words; emotion, pitch, rate, pauses) | `speech_mlx.dots_edit` | `zealerx/dots.tts.edit-mlx` |
-| Paraformer-zh | Mandarin speech recognition | `speech_mlx.funasr` | `zealerx/paraformer-zh-mlx` |
-| CT-Punc | Chinese punctuation restoration | `speech_mlx.funasr` | `zealerx/ct-punc-mlx` |
-| CAM++ | speaker embeddings (FunASR's, CN-Celeb) | `speech_mlx.funasr` | `zealerx/campplus-mlx` |
-| emotion2vec+ large | speech emotion (9 classes) | `speech_mlx.funasr` | `zealerx/emotion2vec_plus_large-mlx` |
-| BS-RoFormer ep317 | vocal / accompaniment separation | `speech_mlx.bs_roformer` | `zealerx/BS-RoFormer-ep317-mlx` |
-| UTMOS22 strong | predicted MOS (speech quality) | `speech_mlx.utmos` | `zealerx/UTMOS22-strong-mlx` |
+| Model | What it does | Package | Weights on Hugging Face | Size |
+|---|---|---|---|---|
+| IndexTTS 2.5 | zero-shot TTS (Chinese, English), delivery from a clip or by named emotion | `speech_mlx.indextts` | [zealerx/IndexTTS-2.5-mlx](https://huggingface.co/zealerx/IndexTTS-2.5-mlx) | 5.2 GB |
+| IndexTTS 2 | zero-shot TTS with emotion control | `speech_mlx.indextts` | [zealerx/IndexTTS-2-mlx](https://huggingface.co/zealerx/IndexTTS-2-mlx) | 5.6 GB |
+| dots.tts.edit | speech editing (substitute, insert, delete words; emotion, pitch, rate, pauses) | `speech_mlx.dots_edit` | [zealerx/dots.tts.edit-mlx](https://huggingface.co/zealerx/dots.tts.edit-mlx) | 4.8 GB |
+| Paraformer-zh | Mandarin speech recognition | `speech_mlx.funasr` | [zealerx/paraformer-zh-mlx](https://huggingface.co/zealerx/paraformer-zh-mlx) | 0.8 GB |
+| CT-Punc | Chinese punctuation restoration | `speech_mlx.funasr` | [zealerx/ct-punc-mlx](https://huggingface.co/zealerx/ct-punc-mlx) | 1.1 GB |
+| CAM++ | speaker embeddings (FunASR's, CN-Celeb) | `speech_mlx.funasr` | [zealerx/campplus-mlx](https://huggingface.co/zealerx/campplus-mlx) | 26 MB |
+| emotion2vec+ large | speech emotion (9 classes) | `speech_mlx.funasr` | [zealerx/emotion2vec_plus_large-mlx](https://huggingface.co/zealerx/emotion2vec_plus_large-mlx) | 0.6 GB |
+| BS-RoFormer ep317 | vocal / accompaniment separation (weights private: no licence stated by the author) | `speech_mlx.bs_roformer` | [zealerx/BS-RoFormer-ep317-mlx](https://huggingface.co/zealerx/BS-RoFormer-ep317-mlx) | 0.6 GB |
+| UTMOS22 strong | predicted MOS (speech quality) | `speech_mlx.utmos` | [zealerx/UTMOS22-strong-mlx](https://huggingface.co/zealerx/UTMOS22-strong-mlx) | 0.4 GB |
 
 All weights are float32, as released (dots.tts.edit's LM keeps its released bf16).
 
@@ -22,6 +22,7 @@ All weights are float32, as released (dots.tts.edit's LM keeps its released bf16
 ```bash
 pip install "speech-mlx[indextts] @ git+https://github.com/xiaozealer/speech-mlx"      # IndexTTS text front end
 pip install "speech-mlx[dots] @ git+https://github.com/xiaozealer/speech-mlx"          # dots.tts.edit (pulls sb1992/dots-tts-mlx)
+pip install "speech-mlx @ git+https://github.com/xiaozealer/speech-mlx"                # FunASR models, BS-RoFormer, UTMOS: no extras
 ```
 
 ## Use
@@ -57,6 +58,21 @@ Every model loads with `from_pretrained(repo_or_local_folder)` and runs without 
 `logging` (nothing is printed). Paraformer handles one utterance at a time (as trained) and warns above 60 s; cut long
 recordings first. Give the FunASR models 16 kHz
 audio for exact agreement with FunASR (other rates are resampled with soxr).
+
+## Port your own model
+
+`speech_mlx.port` is the toolkit these ports were built with, usable for any PyTorch model:
+
+```python
+from speech_mlx.port import auto, parity, weights
+mlx_model = auto.convert(torch_model.eval())                  # standard layers: converted automatically
+weights.load_torch_weights(my_mlx_module, torch_module)       # custom forward(): your MLX code, weights by name
+report = parity.layerwise(torch_model, mlx_model, [x], mlx_inputs=[x_channels_last])
+report["first_divergence"]                                     # the first layer that differs, or None
+parity.devices(torch_model, [x])                               # PyTorch CPU vs Apple GPU, layer by layer
+```
+
+The method, and the traps that cost time in these ports: [docs/PORTING.md](docs/PORTING.md).
 
 ## Convert the weights yourself
 

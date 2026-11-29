@@ -17,6 +17,7 @@ dependencies = ["mlx>=0.32", "numpy", "soundfile", "soxr", "huggingface_hub"]
 indextts = ["tiktoken", "wetext", "sentencepiece", "pyyaml"]
 dots = ["dots-tts-mlx @ git+https://github.com/sb1992/dots-tts-mlx@f64479f"]
 dev = ["pytest", "ruff"]
+test = ["torch"]  # only for tests/test_port.py (the porting toolkit against real PyTorch layers)
 
 [tool.setuptools.packages.find]
 include = ["speech_mlx*"]
