@@ -12,7 +12,7 @@ No PyTorch at run time: the networks run in MLX, the audio and text front ends i
 | CT-Punc | Chinese punctuation restoration | `speech_mlx.funasr` | [zealerx/ct-punc-mlx](https://huggingface.co/zealerx/ct-punc-mlx) | 1.1 GB |
 | CAM++ | speaker embeddings (FunASR's, CN-Celeb) | `speech_mlx.funasr` | [zealerx/campplus-mlx](https://huggingface.co/zealerx/campplus-mlx) | 26 MB |
 | emotion2vec+ large | speech emotion (9 classes) | `speech_mlx.funasr` | [zealerx/emotion2vec_plus_large-mlx](https://huggingface.co/zealerx/emotion2vec_plus_large-mlx) | 0.6 GB |
-| BS-RoFormer ep317 | vocal / accompaniment separation (weights private: no licence stated by the author) | `speech_mlx.bs_roformer` | [zealerx/BS-RoFormer-ep317-mlx](https://huggingface.co/zealerx/BS-RoFormer-ep317-mlx) | 0.6 GB |
+| BS-RoFormer ep317 | vocal / accompaniment separation (no licence stated by the checkpoint's author) | `speech_mlx.bs_roformer` | [zealerx/BS-RoFormer-ep317-mlx](https://huggingface.co/zealerx/BS-RoFormer-ep317-mlx) | 0.6 GB |
 | UTMOS22 strong | predicted MOS (speech quality) | `speech_mlx.utmos` | [zealerx/UTMOS22-strong-mlx](https://huggingface.co/zealerx/UTMOS22-strong-mlx) | 0.4 GB |
 
 All weights are float32, as released (dots.tts.edit's LM keeps its released bf16).
