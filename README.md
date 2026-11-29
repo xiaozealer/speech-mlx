@@ -17,6 +17,20 @@ No PyTorch at run time: the networks run in MLX, the audio and text front ends i
 
 All weights are float32, as released (dots.tts.edit's LM keeps its released bf16).
 
+### Other MLX weights we publish
+
+Converted for a model whose MLX port lives elsewhere; checked in [VoiceStudio](https://github.com/xiaozealer/voicestudio)
+rather than here.
+
+| Model | What it does | Runs with | Weights on Hugging Face | Size |
+|---|---|---|---|---|
+| Fish Audio Drama 3 | zero-shot TTS in many languages, directed in words (`[style]` prefixes, `[sighs]` tags), up to 16 speakers per request | [mlx-audio](https://github.com/Blaizzy/mlx-audio) `fish_drama3` | [zealerx/drama-3-mlx-4bit](https://huggingface.co/zealerx/drama-3-mlx-4bit) (4-bit experts, 8-bit dense layers and audio tower) | 22.7 GB |
+
+**Built with Fish Audio.** Drama 3 is under the [Fish Audio Community License](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE)
+(free below US$500,000 annual revenue; no hosted TTS service; no cloning a real person's voice without consent); the
+weights repository carries the licence and a NOTICE of the changes. It needs a Mac with 48 GB of memory or more (28.8 GB
+at its peak on an M3 Max, about 1.85x real time).
+
 ## Install
 
 ```bash
