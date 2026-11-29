@@ -78,7 +78,7 @@ MODELS = {
     },
     "bs_roformer": {
         "repo": "BS-RoFormer-ep317-mlx", "title": "BS-RoFormer ep317 (vocals) for MLX", "base": None,
-        "license": {"license": "other", "license_name": "not-stated", "license_link": "README.md"},
+        "license": {"license": "unknown"},
         "tags": ["source-separation", "vocals"], "pipeline": "audio-to-audio",
         "what": "Vocal separation: the BS-RoFormer checkpoint model_bs_roformer_ep_317_sdr_12.9755 (by viperx, distributed with python-audio-separator) in MLX, with the STFT and audio-separator's chunked overlap-add in numpy.",
         "use": 'from speech_mlx.bs_roformer import BSRoformer\nvocals = BSRoformer.from_pretrained("zealerx/BS-RoFormer-ep317-mlx").separate(stereo_44k)  # [2, n]',
