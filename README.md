@@ -30,6 +30,9 @@ rather than here.
 (free below US$500,000 annual revenue; no hosted TTS service; no cloning a real person's voice without consent); the
 weights repository carries the licence and a NOTICE of the changes. It needs a Mac with 48 GB of memory or more (28.8 GB
 at its peak on an M3 Max, about 1.85x real time).
+[docs/DRAMA3.md](docs/DRAMA3.md) has what we measured: how well it follows directions in English and Chinese, and
+editing a recording by infilling (the technical report's method, which mlx-audio does not expose:
+[scripts/drama3_infill.py](scripts/drama3_infill.py)) compared with dots.tts.edit.
 
 ## Install
 
